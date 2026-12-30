@@ -8,3 +8,6 @@ dist-ssr
 .DS_Store
 npm-debug.log*
 *.tsbuildinfo
+
+# local review screenshots (not part of the site)
+review/

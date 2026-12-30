@@ -43,24 +43,25 @@
 }
 
 .city-cloud--a {
-  top: 10%;
-  left: 4%;
-  width: 24vw;
+  top: 3%;
+  left: 50%;
+  width: 16vw;
   --dur: 50s;
 }
 
 .city-cloud--b {
-  top: 7%;
-  left: 32%;
-  width: 19vw;
+  top: 9%;
+  left: 68%;
+  width: 13vw;
   --dur: 40s;
   --delay: -12s;
 }
 
 .city-cloud--c {
-  top: 17%;
-  left: 74%;
-  width: 26vw;
+  top: 2%;
+  right: 2%;
+  left: auto;
+  width: 15vw;
   --dur: 56s;
   --delay: -24s;
 }
