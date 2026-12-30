@@ -999,7 +999,8 @@
   z-index: 150;
   display: grid;
   place-items: center;
-  padding: clamp(0.75rem, 2vw, 1.75rem);
+  padding: calc(var(--nav-h) + clamp(0.75rem, 2vw, 1.75rem))
+    clamp(0.75rem, 2vw, 1.75rem) clamp(0.75rem, 2vw, 1.75rem);
 }
 
 .project-modal__backdrop {

@@ -408,9 +408,10 @@
     display: none;
   }
 
-  .journey-cloud--a { width: 48vw; }
-  .journey-cloud--b { width: 38vw; left: 52%; }
-  .journey-cloud--c { width: 46vw; left: 54%; }
+  /* On phones the text fills the top of the scene, so the clouds drift in the open sky below it. */
+  .journey-cloud--a { top: 58%; left: 3%; width: 42vw; opacity: 0.62; }
+  .journey-cloud--b { top: 50%; left: 57%; width: 36vw; opacity: 0.68; }
+  .journey-cloud--c { top: 64%; left: 64%; width: 40vw; opacity: 0.58; }
 
   /* skills */
   .orbit-node {
@@ -455,7 +456,7 @@
 
   /* project dialog */
   .project-modal {
-    padding: 0.6rem;
+    padding: calc(var(--nav-h) + 0.6rem) 0.6rem 0.6rem;
   }
 
   .project-modal__panel {

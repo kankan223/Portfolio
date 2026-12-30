@@ -1,21 +1,29 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SceneId } from '../data/portfolio';
 
+/**
+ * Slow, low chords written in a warm register. Each scene has its own voicing
+ * so the sound drifts as the story moves, without any sharp or busy notes.
+ */
 const CHORDS: Record<SceneId, number[]> = {
-  home: [130.81, 196.0, 261.63, 329.63, 392.0],
-  about: [146.83, 220.0, 261.63, 369.99, 440.0],
-  city: [164.81, 246.94, 329.63, 415.3, 493.88],
-  education: [146.83, 220.0, 329.63, 369.99, 440.0],
-  journey: [110.0, 164.81, 220.0, 261.63, 329.63],
-  skills: [98.0, 146.83, 196.0, 246.94, 329.63],
-  projects: [123.47, 185.0, 246.94, 311.13, 369.99],
-  research: [73.42, 110.0, 146.83, 220.0, 293.66],
-  lab: [130.81, 196.0, 233.08, 293.66, 349.23],
-  contact: [98.0, 196.0, 293.66, 392.0, 440.0],
+  home: [146.83, 220.0, 277.18, 329.63, 369.99], // D major 7
+  about: [116.54, 174.61, 220.0, 293.66, 349.23], // B-flat major 7
+  city: [174.61, 220.0, 261.63, 329.63, 392.0], // F major 9
+  education: [155.56, 196.0, 233.08, 293.66, 349.23], // E-flat major 9
+  journey: [110.0, 164.81, 196.0, 261.63, 329.63], // A minor 7
+  skills: [98.0, 146.83, 185.0, 220.0, 246.94], // G major 9
+  projects: [130.81, 196.0, 246.94, 293.66, 329.63], // C major 9
+  research: [73.42, 110.0, 146.83, 174.61, 220.0], // D minor
+  lab: [130.81, 196.0, 233.08, 293.66, 311.13], // C minor 9
+  contact: [98.0, 146.83, 220.0, 246.94, 293.66], // G add 9
 };
 
-const VOICE_TYPES: OscillatorType[] = ['sine', 'triangle', 'sine', 'triangle', 'sine'];
-const VOICE_GAINS = [0.2, 0.09, 0.13, 0.06, 0.08];
+const VOICE_GAINS = [0.17, 0.12, 0.095, 0.07, 0.05];
+const MASTER_LEVEL = 0.34;
+const SILENCE = 0.0001;
+const FADE_IN = 1.6;
+const FADE_OUT = 0.45;
+const GLIDE = 1.9;
 
 interface AudioGraph {
   context: AudioContext;
@@ -25,10 +33,11 @@ interface AudioGraph {
   lfo: OscillatorNode;
   lfoGain: GainNode;
   noiseGain: GainNode;
+  delay: DelayNode;
 }
 
 function makeNoiseBuffer(context: AudioContext) {
-  const length = context.sampleRate * 3;
+  const length = context.sampleRate * 4;
   const buffer = context.createBuffer(1, length, context.sampleRate);
   const data = buffer.getChannelData(0);
   let last = 0;
@@ -46,55 +55,91 @@ function buildGraph(scene: SceneId): AudioGraph | null {
 
   const context = new AudioCtx();
   const master = context.createGain();
-  master.gain.value = 0.0001;
+  master.gain.value = SILENCE;
   master.connect(context.destination);
 
+  // A low, gentle filter removes every hard edge above the warm mids.
   const padFilter = context.createBiquadFilter();
   padFilter.type = 'lowpass';
-  padFilter.frequency.value = 820;
-  padFilter.Q.value = 0.6;
-  padFilter.connect(master);
+  padFilter.frequency.value = 560;
+  padFilter.Q.value = 0.35;
 
+  // Slow swell makes the whole pad breathe like a distant tide.
+  const padSwell = context.createGain();
+  padSwell.gain.value = 0.88;
+  padFilter.connect(padSwell);
+  padSwell.connect(master);
+
+  const swellLfo = context.createOscillator();
+  const swellDepth = context.createGain();
+  swellLfo.type = 'sine';
+  swellLfo.frequency.value = 0.055;
+  swellDepth.gain.value = 0.12;
+  swellLfo.connect(swellDepth);
+  swellDepth.connect(padSwell.gain);
+  swellLfo.start();
+
+  // A soft echo gives the notes room and rounds off every change of scene.
+  const delay = context.createDelay(1.6);
+  delay.delayTime.value = 0.46;
+  const feedback = context.createGain();
+  feedback.gain.value = 0.3;
+  const delayTone = context.createBiquadFilter();
+  delayTone.type = 'lowpass';
+  delayTone.frequency.value = 620;
+  const wet = context.createGain();
+  wet.gain.value = 0.32;
+  padSwell.connect(delay);
+  delay.connect(delayTone);
+  delayTone.connect(feedback);
+  feedback.connect(delay);
+  delayTone.connect(wet);
+  wet.connect(master);
+
+  // Pure sine pairs, a few cents apart, so each note glows instead of cutting.
   const chord = CHORDS[scene];
-  const oscillators = chord.map((frequency, index) => {
-    const osc = context.createOscillator();
-    const gain = context.createGain();
-    osc.type = VOICE_TYPES[index] ?? 'sine';
-    osc.frequency.value = frequency;
-    osc.detune.value = (index - 2) * 3.5;
-    gain.gain.value = VOICE_GAINS[index] ?? 0.08;
-    osc.connect(gain);
-    gain.connect(padFilter);
-    osc.start();
-    return osc;
+  const oscillators: OscillatorNode[] = [];
+  chord.forEach((frequency, index) => {
+    const voiceGain = context.createGain();
+    voiceGain.gain.value = (VOICE_GAINS[index] ?? 0.05) / 2;
+    voiceGain.connect(padFilter);
+    [-1, 1].forEach((side) => {
+      const osc = context.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = frequency;
+      osc.detune.value = side * (3.5 + index * 0.45);
+      osc.connect(voiceGain);
+      osc.start();
+      oscillators.push(osc);
+    });
   });
 
-  // Slow filter sweep gives the pad a breathing quality.
+  // Very slow filter drift adds colour without ever sounding like a sweep.
   const lfo = context.createOscillator();
   const lfoGain = context.createGain();
   lfo.type = 'sine';
-  lfo.frequency.value = 0.055;
-  lfoGain.gain.value = 260;
+  lfo.frequency.value = 0.035;
+  lfoGain.gain.value = 110;
   lfo.connect(lfoGain);
   lfoGain.connect(padFilter.frequency);
   lfo.start();
 
-  // Soft, filtered noise behaves like distant wind without any audio files.
+  // Quiet, low-passed brown noise reads as soft air rather than wind or hiss.
   const noise = context.createBufferSource();
   noise.buffer = makeNoiseBuffer(context);
   noise.loop = true;
   const noiseFilter = context.createBiquadFilter();
-  noiseFilter.type = 'bandpass';
-  noiseFilter.frequency.value = 460;
-  noiseFilter.Q.value = 0.55;
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.value = 420;
+  noiseFilter.Q.value = 0.2;
   const noiseGain = context.createGain();
-  noiseGain.gain.value = 0.0001;
+  noiseGain.gain.value = 0.05;
   noise.connect(noiseFilter);
   noiseFilter.connect(noiseGain);
   noiseGain.connect(master);
   noise.start();
 
-  return { context, master, padFilter, oscillators, lfo, lfoGain, noiseGain };
+  return { context, master, padFilter, oscillators, lfo, lfoGain, noiseGain, delay };
 }
 
 export function useAmbientAudio(scene: SceneId) {
@@ -108,30 +153,36 @@ export function useAmbientAudio(scene: SceneId) {
   const enabledRef = useRef(false);
   const volumeRef = useRef(volume);
   const sceneRef = useRef(scene);
+  const suspendTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     volumeRef.current = volume;
     const graph = graphRef.current;
     if (graph && enabledRef.current) {
-      graph.master.gain.setTargetAtTime(volume * 0.34, graph.context.currentTime, 0.12);
-      graph.noiseGain.gain.setTargetAtTime(volume * 0.07, graph.context.currentTime, 0.2);
+      graph.master.gain.setTargetAtTime(volume * MASTER_LEVEL, graph.context.currentTime, 0.25);
     }
   }, [volume]);
 
+  // Glide to the next chord slowly, so moving between scenes melts rather than cuts.
   useEffect(() => {
     sceneRef.current = scene;
     const graph = graphRef.current;
     if (!graph || !enabledRef.current) return;
     const chord = CHORDS[scene];
     graph.oscillators.forEach((osc, index) => {
-      const next = chord[index] ?? chord[chord.length - 1];
-      osc.frequency.setTargetAtTime(next, graph.context.currentTime, 0.9);
+      const next = chord[Math.floor(index / 2)] ?? chord[chord.length - 1];
+      osc.frequency.setTargetAtTime(next, graph.context.currentTime, GLIDE);
     });
-    graph.padFilter.frequency.setTargetAtTime(scene === 'research' || scene === 'skills' ? 680 : 880, graph.context.currentTime, 1.4);
+    graph.padFilter.frequency.setTargetAtTime(
+      scene === 'research' || scene === 'skills' ? 480 : 560,
+      graph.context.currentTime,
+      2.2,
+    );
   }, [scene]);
 
   useEffect(
     () => () => {
+      if (suspendTimerRef.current !== null) window.clearTimeout(suspendTimerRef.current);
       const graph = graphRef.current;
       if (graph) {
         graph.oscillators.forEach((osc) => {
@@ -162,18 +213,21 @@ export function useAmbientAudio(scene: SceneId) {
     const next = !enabledRef.current;
 
     if (next) {
+      if (suspendTimerRef.current !== null) {
+        window.clearTimeout(suspendTimerRef.current);
+        suspendTimerRef.current = null;
+      }
       if (!graphRef.current) {
         graphRef.current = buildGraph(sceneRef.current);
       }
       const graph = graphRef.current;
       if (!graph) return;
+      enabledRef.current = true;
+      setEnabled(true);
       void graph.context.resume();
       const now = graph.context.currentTime;
       graph.master.gain.cancelScheduledValues(now);
-      graph.master.gain.setTargetAtTime(volumeRef.current * 0.34, now, 0.5);
-      graph.noiseGain.gain.setTargetAtTime(volumeRef.current * 0.07, now, 1.2);
-      enabledRef.current = true;
-      setEnabled(true);
+      graph.master.gain.setTargetAtTime(volumeRef.current * MASTER_LEVEL, now, FADE_IN);
     } else {
       const graph = graphRef.current;
       enabledRef.current = false;
@@ -181,11 +235,11 @@ export function useAmbientAudio(scene: SceneId) {
       if (graph) {
         const now = graph.context.currentTime;
         graph.master.gain.cancelScheduledValues(now);
-        graph.master.gain.setTargetAtTime(0.0001, now, 0.18);
-        graph.noiseGain.gain.setTargetAtTime(0.0001, now, 0.2);
-        window.setTimeout(() => {
-          if (!enabledRef.current && graphRef.current) void graph.context.suspend();
-        }, 700);
+        graph.master.gain.setTargetAtTime(SILENCE, now, FADE_OUT);
+        suspendTimerRef.current = window.setTimeout(() => {
+          suspendTimerRef.current = null;
+          if (!enabledRef.current && graphRef.current === graph) void graph.context.suspend();
+        }, 2600);
       }
     }
   }, []);

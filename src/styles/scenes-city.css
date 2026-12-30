@@ -762,16 +762,17 @@
   animation: cloudDrift var(--dur, 48s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
+/* Kept to the right of the title block so the heading never sits on a white cloud. */
 .journey-cloud--a {
-  top: 7%;
-  left: 4%;
-  width: 24vw;
+  top: 25%;
+  left: 56%;
+  width: 14vw;
   --dur: 50s;
 }
 
 .journey-cloud--b {
-  top: 14%;
-  left: 44%;
+  top: 10%;
+  left: 38%;
   width: 18vw;
   --dur: 40s;
   --delay: -14s;
@@ -913,6 +914,7 @@
 
 .station-marker {
   position: absolute;
+  left: var(--station-x);
   bottom: 98px;
   z-index: 3;
   display: flex;
@@ -921,6 +923,14 @@
   gap: 0;
   transform: translateX(-50%);
   color: #fff7ec;
+}
+
+/* Room for the last label at full width. Below 1340px labels are hidden or
+   right-aligned as bubbles, so the light itself can stay on its true station. */
+@media (min-width: 1340px) {
+  .station-marker--last {
+    left: calc(var(--station-x) - 2.1rem);
+  }
 }
 
 .station-marker__label {

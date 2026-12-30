@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight, Pause, X } from 'lucide-react';
@@ -329,7 +329,7 @@ export function LearningJourneyScene() {
                   key={station.id}
                   type="button"
                   className={`station-marker ${isLast ? 'station-marker--last' : ''} ${isActive ? 'is-active' : ''}`}
-                  style={{ left: isLast ? `calc(${station.progress * 100}% - 2.1rem)` : `${station.progress * 100}%` }}
+                  style={{ '--station-x': `${station.progress * 100}%` } as CSSProperties}
                   onClick={() => openStation(station)}
                   aria-label={`Station ${station.index}: ${station.title}. Pause the train and read more.`}
                   aria-pressed={isActive}

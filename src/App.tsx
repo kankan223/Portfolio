@@ -23,6 +23,11 @@ import { lockScroll, registerLenis } from './lib/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** A masked blur band that straddles a seam, so one scene melts into the next. */
+function SceneBlend() {
+  return <div className="scene-blend" aria-hidden="true" />;
+}
+
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
@@ -45,10 +50,10 @@ export default function App() {
       return;
     }
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
     });
     registerLenis(lenis);
     lenis.on('scroll', ScrollTrigger.update);
@@ -75,6 +80,8 @@ export default function App() {
   }, [introDone]);
 
   // Entrance reveals for every element marked with data-reveal.
+  // Motion settles slowly (expo out), arrives from a small blur, and then
+  // clears its inline styles so CSS hover lifts work again on the same node.
   useEffect(() => {
     if (!introDone || reducedMotion) return;
 
@@ -82,40 +89,48 @@ export default function App() {
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
         const type = element.dataset.reveal ?? 'fade';
         const from: gsap.TweenVars = { autoAlpha: 0 };
-        const to: gsap.TweenVars = { autoAlpha: 1, duration: 1, ease: 'power3.out' };
+        const to: gsap.TweenVars = { autoAlpha: 1, duration: 1.15, ease: 'expo.out' };
 
         if (type === 'left') {
-          from.x = -44;
+          from.x = -56;
           to.x = 0;
+          to.duration = 1.2;
         } else if (type === 'right') {
-          from.x = 44;
+          from.x = 56;
           to.x = 0;
+          to.duration = 1.2;
         } else if (type === 'scale') {
-          from.scale = 0.86;
+          from.scale = 0.9;
+          from.filter = 'blur(10px)';
           to.scale = 1;
-          to.duration = 1.25;
+          to.filter = 'blur(0px)';
+          to.duration = 1.35;
           to.ease = 'power2.out';
         } else if (type === 'mask') {
-          from.y = 18;
+          from.y = 22;
           from.clipPath = 'inset(0 0 100% 0)';
           to.y = 0;
           to.clipPath = 'inset(0 0 0% 0)';
-          to.duration = 1.25;
+          to.duration = 1.35;
+          to.ease = 'power3.out';
         } else if (type === 'lines') {
-          from.y = 40;
+          from.y = 46;
           from.clipPath = 'inset(0 -4% 100% -4%)';
           to.y = 0;
           to.clipPath = 'inset(0 -4% -12% -4%)';
-          to.duration = 1.3;
+          to.duration = 1.45;
           to.ease = 'power4.out';
         } else {
-          from.y = 28;
+          from.y = 34;
+          from.filter = 'blur(8px)';
           to.y = 0;
+          to.filter = 'blur(0px)';
         }
 
         gsap.fromTo(element, from, {
           ...to,
-          scrollTrigger: { trigger: element, start: 'top 88%', once: true },
+          clearProps: 'transform,filter,clipPath,opacity,visibility',
+          scrollTrigger: { trigger: element, start: 'top 90%', once: true },
         });
       });
     });
@@ -137,7 +152,7 @@ export default function App() {
           {
             yPercent: speed * 34,
             ease: 'none',
-            scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+            scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: 1 },
           },
         );
       });
@@ -160,15 +175,25 @@ export default function App() {
 
       <main id="main" className={`portfolio ${introDone ? 'is-ready' : ''}`}>
         <HeroScene ready={introDone} reducedMotion={reducedMotion} />
+        <SceneBlend />
         <CelestialScene />
+        <SceneBlend />
         <CityScene />
+        <SceneBlend />
         <EducationScene />
+        <SceneBlend />
         <LearningJourneyScene />
+        <SceneBlend />
         <SkillsScene />
+        <SceneBlend />
         <ProjectsScene />
+        <SceneBlend />
         <ResearchScene />
+        <SceneBlend />
         <LabScene />
+        <SceneBlend />
         <ContactScene />
+        <SceneBlend />
       </main>
 
       <SiteFooter />

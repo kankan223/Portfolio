@@ -1,4 +1,4 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { ProjectArt } from '../components/ProjectArt';
@@ -8,6 +8,7 @@ import { projects } from '../data/portfolio';
 
 export function ProjectsScene() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const step = useCallback((direction: -1 | 1) => {
@@ -84,7 +85,10 @@ export function ProjectsScene() {
                     <button
                       type="button"
                       className="project-card__open"
-                      onClick={() => setActiveIndex(index)}
+                      onClick={(event) => {
+                        openerRef.current = event.currentTarget;
+                        setActiveIndex(index);
+                      }}
                       aria-haspopup="dialog"
                       aria-label={`Open ${project.title} project details`}
                     >
@@ -126,6 +130,7 @@ export function ProjectsScene() {
           total={projects.length}
           onClose={close}
           onStep={step}
+          returnFocusRef={openerRef}
         />
       )}
     </section>

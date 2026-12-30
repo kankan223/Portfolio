@@ -177,6 +177,37 @@ em {
   overflow: hidden;
 }
 
+/* Soft dissolve between neighbouring scenes. The band overlaps both sides of
+   the seam and blurs what is behind it, so the cut becomes a gentle haze.
+   pointer-events: none keeps every control underneath clickable. */
+.scene-blend {
+  --blend-h: clamp(96px, 15vh, 156px);
+  position: relative;
+  z-index: 20;
+  display: block;
+  height: var(--blend-h);
+  margin-block: calc(var(--blend-h) * -0.5);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(26px) saturate(1.06);
+  backdrop-filter: blur(26px) saturate(1.06);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%, #000 74%, transparent 100%);
+}
+
+body:has(.project-modal) .scene-blend {
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .scene-blend {
+    --blend-h: clamp(64px, 9vh, 96px);
+    -webkit-backdrop-filter: blur(16px) saturate(1.05);
+    backdrop-filter: blur(16px) saturate(1.05);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  }
+}
+
 .svg-defs {
   position: absolute;
   width: 0;

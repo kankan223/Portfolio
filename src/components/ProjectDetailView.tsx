@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import type { Project } from '../data/portfolio';
 import { lockScroll } from '../lib/scroll';
@@ -10,9 +11,11 @@ interface ProjectDetailViewProps {
   total: number;
   onClose: () => void;
   onStep: (direction: -1 | 1) => void;
+  /** Button that opened the dialog; focus always returns to it on close. */
+  returnFocusRef?: RefObject<HTMLButtonElement | null>;
 }
 
-export function ProjectDetailView({ project, position, total, onClose, onStep }: ProjectDetailViewProps) {
+export function ProjectDetailView({ project, position, total, onClose, onStep, returnFocusRef }: ProjectDetailViewProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -59,15 +62,18 @@ export function ProjectDetailView({ project, position, total, onClose, onStep }:
     return () => {
       window.removeEventListener('keydown', onKey);
       lockScroll(false);
-      previous?.focus({ preventScroll: true });
+      const opener = returnFocusRef?.current;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      else previous?.focus({ preventScroll: true });
     };
-  }, [onClose, onStep]);
+  }, [onClose, onStep, returnFocusRef]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
   }, [project.slug]);
 
-  return (
+  // Rendered at body level so the dialog and its backdrop sit above the fixed site nav.
+  return createPortal(
     <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
       <div className="project-modal__backdrop" onClick={onClose} aria-hidden="true" />
       <div className="project-modal__panel" ref={panelRef} style={{ '--accent': project.accent } as React.CSSProperties}>
@@ -140,6 +146,7 @@ export function ProjectDetailView({ project, position, total, onClose, onStep }:
           </button>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
