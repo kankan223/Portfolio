@@ -3,6 +3,7 @@ import { ArrowDownRight, Plus } from 'lucide-react';
 import { Cloud } from '../components/Clouds';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { profile } from '../data/portfolio';
 import { scrollToSelector } from '../lib/scroll';
 
@@ -12,6 +13,7 @@ export function EducationScene() {
   return (
     <section id="education" className="scene education" data-scene="education" data-nav="about" aria-labelledby="education-title">
       <div className="education__sky" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/education.webp" className="education__photo" position="50% 52%" />
         <div className="education__sun" />
         <Cloud tone="day" className="education-cloud education-cloud--a" />
         <Cloud tone="warm" className="education-cloud education-cloud--b" puff />

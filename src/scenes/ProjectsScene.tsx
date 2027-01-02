@@ -4,6 +4,7 @@ import { ParticleCanvas } from '../components/ParticleCanvas';
 import { ProjectArt } from '../components/ProjectArt';
 import { ProjectDetailView } from '../components/ProjectDetailView';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { projects } from '../data/portfolio';
 
 export function ProjectsScene() {
@@ -20,6 +21,7 @@ export function ProjectsScene() {
   return (
     <section id="projects" className="scene projects" data-scene="projects" data-nav="projects" aria-labelledby="projects-title">
       <div className="projects__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/projects.webp" className="projects__photo" position="50% 42%" />
         <div className="projects__glow projects__glow--a" />
         <div className="projects__glow projects__glow--b" />
         <div className="projects__grid" />

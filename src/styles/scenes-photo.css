@@ -1,0 +1,344 @@
+/* =========================================================
+   Cinematic chapter backdrops
+   Full-bleed photographs replace the flat drawn skies on every
+   chapter after the hero. Each photo is viewport-height and
+   sticky, so tall chapters stay sharp and still on phones.
+   ========================================================= */
+
+/* clip (not hidden) keeps the sticky backdrop anchored to the viewport. */
+.scene,
+.celestial__bg,
+.city__sky,
+.education__sky,
+.journey__sky,
+.skills__bg,
+.projects__bg,
+.research__bg,
+.lab__bg,
+.contact__bg {
+  overflow: clip;
+}
+
+.scene-photo {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  max-width: none;
+  object-fit: cover;
+  scale: 1.06;
+  pointer-events: none;
+  user-select: none;
+  filter: saturate(1.04) contrast(1.03);
+  will-change: transform;
+}
+
+/* ---------- 02 · Celestial journey ---------- */
+
+.celestial {
+  background: #070b24;
+}
+
+.celestial__photo {
+  filter: brightness(0.92) saturate(1.08) contrast(1.04);
+}
+
+.celestial__stars,
+.celestial__sun,
+.celestial__glow,
+.celestial__layer,
+.celestial__ridge,
+.celestial__comet {
+  display: none !important;
+}
+
+.celestial__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 28, 0.62) 0%, rgba(5, 8, 28, 0.1) 30%, rgba(7, 8, 32, 0.22) 62%, rgba(8, 7, 30, 0.9) 100%),
+    linear-gradient(90deg, rgba(5, 8, 28, 0.36) 0%, rgba(5, 8, 28, 0) 46%);
+}
+
+.celestial__motes {
+  z-index: 2;
+}
+
+/* ---------- 03 · Golden-hour city ---------- */
+
+.city {
+  background: #141129;
+}
+
+.city__photo {
+  object-position: 50% 48%;
+  filter: brightness(0.9) saturate(1.1) contrast(1.05);
+}
+
+.city__sun,
+.city-cloud,
+.city__birds,
+.city__art {
+  display: none !important;
+}
+
+.city__vignette {
+  background:
+    linear-gradient(180deg, rgba(10, 9, 34, 0.66) 0%, rgba(10, 9, 34, 0.14) 26%, rgba(10, 9, 34, 0.16) 55%, rgba(7, 7, 26, 0.78) 100%),
+    linear-gradient(90deg, rgba(10, 9, 34, 0.68) 0%, rgba(10, 9, 34, 0.16) 42%, rgba(10, 9, 34, 0) 68%);
+}
+
+/* ---------- 04 · The campus ---------- */
+
+.education {
+  background: #10162e;
+}
+
+.education__photo {
+  object-position: 50% 52%;
+  filter: brightness(0.93) saturate(1.06) contrast(1.04);
+}
+
+.education__sun,
+.education-cloud,
+.education__art {
+  display: none !important;
+}
+
+.education__veil {
+  background:
+    linear-gradient(90deg, rgba(7, 20, 50, 0.9) 0%, rgba(7, 20, 50, 0.72) 30%, rgba(7, 20, 50, 0.3) 56%, rgba(7, 20, 50, 0.08) 82%),
+    linear-gradient(180deg, rgba(7, 20, 50, 0.5) 0%, rgba(7, 20, 50, 0) 22%, rgba(7, 20, 50, 0) 68%, rgba(7, 20, 50, 0.5) 100%);
+}
+
+/* ---------- 05 · Learning journey ---------- */
+
+.journey {
+  background: #171429;
+}
+
+.journey__photo {
+  object-position: 50% 48%;
+  filter: brightness(0.86) saturate(1.08) contrast(1.05);
+}
+
+.journey__sun,
+.journey-cloud,
+.journey__landscape {
+  display: none !important;
+}
+
+.journey__content {
+  position: relative;
+}
+
+.journey__sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 9, 36, 0.78) 0%, rgba(14, 9, 36, 0.38) 40%, rgba(14, 9, 36, 0.04) 70%),
+    linear-gradient(180deg, rgba(9, 7, 28, 0.62) 0%, rgba(9, 7, 28, 0.04) 26%, rgba(9, 7, 28, 0.08) 58%, rgba(8, 8, 24, 0.68) 100%);
+}
+
+/* ---------- 06 · Constellations ---------- */
+
+.skills {
+  background: #050818;
+}
+
+.skills__photo {
+  object-position: 50% 34%;
+  filter: brightness(0.84) saturate(1.08) contrast(1.04);
+}
+
+.skills__nebula,
+.skills__stars,
+.skills__horizon {
+  display: none !important;
+}
+
+.skills__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 7, 24, 0.7) 0%, rgba(4, 7, 24, 0.24) 30%, rgba(4, 7, 24, 0.24) 62%, rgba(4, 6, 20, 0.9) 100%);
+}
+
+.skills__motes,
+.skills__meteor {
+  z-index: 3;
+}
+
+/* ---------- 07 · Memory gallery (projects) ---------- */
+
+.projects {
+  background: #060a1c;
+}
+
+.projects__photo {
+  object-position: 50% 42%;
+  filter: brightness(0.74) saturate(1.08) contrast(1.04);
+}
+
+.projects__glow,
+.projects__grid,
+.projects__trail {
+  display: none !important;
+}
+
+.projects__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 8, 24, 0.84) 0%, rgba(5, 8, 24, 0.5) 26%, rgba(5, 8, 24, 0.44) 56%, rgba(5, 8, 24, 0.9) 100%);
+}
+
+.projects__particles {
+  z-index: 3;
+}
+
+/* ---------- 08 · Research observatory ---------- */
+
+.research {
+  background: #040818;
+}
+
+.research__photo {
+  object-position: 50% 34%;
+  filter: brightness(0.72) saturate(1.06) contrast(1.05);
+}
+
+.research__glow,
+.research__grid,
+.research__scan {
+  display: none !important;
+}
+
+.research__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 8, 22, 0.86) 0%, rgba(4, 8, 22, 0.54) 32%, rgba(4, 8, 22, 0.62) 62%, rgba(4, 8, 22, 0.92) 100%);
+}
+
+.research__particles {
+  z-index: 3;
+}
+
+/* ---------- 09 · Workshop ---------- */
+
+.lab {
+  background: #050914;
+}
+
+.lab__photo {
+  object-position: 50% 52%;
+  filter: brightness(0.7) saturate(1.06) contrast(1.05);
+}
+
+.lab__grid,
+.lab__glow,
+.lab__blueprint {
+  display: none !important;
+}
+
+.lab__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 8, 20, 0.88) 0%, rgba(4, 8, 20, 0.56) 30%, rgba(4, 8, 20, 0.64) 62%, rgba(4, 8, 20, 0.94) 100%);
+}
+
+.lab__particles {
+  z-index: 3;
+}
+
+/* ---------- 10 · Final destination (contact) ---------- */
+
+.contact {
+  background: #06091f;
+}
+
+.contact__photo {
+  object-position: 50% 44%;
+  filter: brightness(0.74) saturate(1.08) contrast(1.05);
+}
+
+.contact__stars,
+.contact__afterglow,
+.contact-cloud,
+.contact__landscape,
+.contact__bg > .comet-wrap {
+  display: none !important;
+}
+
+.contact__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 7, 24, 0.74) 0%, rgba(4, 7, 24, 0.3) 28%, rgba(4, 7, 24, 0.48) 60%, rgba(4, 7, 24, 0.92) 100%),
+    radial-gradient(ellipse at 50% 70%, rgba(255, 150, 120, 0.1), transparent 60%);
+}
+
+.contact__motes {
+  z-index: 3;
+}
+
+/* ---------- Phones: focal points for the tighter crop ---------- */
+
+@media (max-width: 760px) {
+  .celestial__photo {
+    object-position: 50% 46%;
+  }
+
+  .city__photo {
+    object-position: 48% 55%;
+  }
+
+  .education__photo {
+    object-position: 50% 58%;
+  }
+
+  .journey__photo {
+    object-position: 52% 48%;
+  }
+
+  .skills__photo {
+    object-position: 50% 30%;
+  }
+
+  .projects__photo {
+    object-position: 50% 45%;
+  }
+
+  .research__photo {
+    object-position: 50% 30%;
+  }
+
+  .lab__photo {
+    object-position: 50% 50%;
+  }
+
+  .contact__photo {
+    object-position: 50% 48%;
+  }
+}

@@ -1,6 +1,6 @@
 # Design system
 
-This documents the tokens and rules the site already uses, plus the hero film additions. Source of truth: `src/styles/base.css`, `src/styles/scenes-*.css`, `src/styles/chrome.css`, `src/styles/responsive.css`.
+This documents the tokens and rules the site already uses, plus the hero film, opening prelude and photo-backdrop additions. Source of truth: `src/styles/base.css`, `src/styles/scenes-*.css`, `src/styles/chrome.css`, `src/styles/opening.css`, `src/styles/responsive.css`.
 
 ## 1. Colour
 
@@ -39,7 +39,9 @@ Scene mood shifts along the journey: dawn sky (blue → cream → orange), dusk 
 
 - Gutter: `clamp(1.25rem, 4vw, 3.5rem)`; container max width 1320 px.
 - Navigation height: `--nav-h` 74 px desktop, 64 px at 760 px and below. Scenes start below it with padding of `calc(var(--nav-h) + …)`.
-- Scenes use an absolute art layer (`.hero__sky`, `.celestial__bg`, etc.) behind a relative content layer with `z-index`.
+- Scenes use an absolute art layer (`.hero__sky`, `.celestial__bg`, etc.) behind a relative content layer with `z-index`. The Learning Journey content layer is explicitly `position: relative` so its `z-index: 3` places the heading and intro above the backdrop.
+- Chapter backdrops: `.scene-photo` is a `position: sticky; top: 0; height: 100svh; object-fit: cover` image inside each chapter, with a 1.06 base scale that leaves room for drift and parallax. Scene containers use `overflow: clip` so sticky positioning works without horizontal clipping problems. Per-scene gradient scrims sit between the photo and the content; the older drawn sky and cloud layers stay in the markup but are hidden under the photo layer.
+- Opening prelude: a fixed full-viewport `.loader.loader--cinematic` layer shows `opening-ribbon.webp` as cover art, a bottom-up navy scrim, the name and progress meter at bottom-left, and a skip pill at top-right. It is removed from the DOM after its fade.
 - A `.scene-blend` band (clamp 96–156 px, 64–96 px on phones) overlaps each seam with a masked `backdrop-filter: blur()` so scenes dissolve instead of cutting.
 
 ## 4. Surfaces and materials
@@ -62,11 +64,13 @@ Scene mood shifts along the journey: dawn sky (blue → cream → orange), dusk 
 | Scroll to section | eased to distance: `0.85 + sqrt(distance px) / 62`, clamped 1.05–2.6 s, easeInOutCubic |
 | Hero entrance | timeline with stagger 0.055 s per letter, power4.out; comet hint appears at 1.8 s |
 | Hero film | 1.6 s opacity fade-in; poster fallback; seamless 8.8 s loop |
+| Opening prelude | 2.6 s minimum (0.5 s reduced motion), 0.9 s fade out (0.1 s reduced motion), 6.2 s safety cap; eased progress meter; skip button exits at once; slow 9 s image drift |
+| Photo backdrops | slow 1.06 drift and GSAP `yPercent` parallax at speed 0.05; pinned by CSS sticky |
 | Scene dissolve | blur band with masked edges; 1.2 s opacity fade on drawn layers when the film takes over |
 | Chapter transitions | active nav pill via gold → rose gradient, scroll progress bar |
 | Footer end card | static luminous monogram; handle and action pills lift 2 px on hover; no looping motion |
 
-Reduced motion: `prefers-reduced-motion: reduce` removes Lenis and all GSAP reveals/parallax, shortens CSS transitions to 0.01 ms, and the hero shows the still poster instead of the film.
+Reduced motion: `prefers-reduced-motion: reduce` removes Lenis and all GSAP reveals/parallax, shortens CSS transitions to 0.01 ms, shortens the opening prelude to 0.5 s plus a 0.1 s fade, and the hero shows the still poster instead of the film. Photo backdrops stay static and sticky.
 
 ## 6. Breakpoints
 
@@ -85,6 +89,8 @@ Reduced motion: `prefers-reduced-motion: reduce` removes Lenis and all GSAP reve
 
 - The hero film is decorative (`aria-hidden`, no controls) and muted; it never covers the copy.
 - Every image has real alt text except decorative art. Project screenshots come from the repositories.
+- The opening prelude image (`opening-ribbon.webp`) is preloaded in `index.html` with `fetchPriority="high"`. Chapter backdrops render through `ScenePhoto` as decorative `alt=""` images with `loading="lazy"` and `decoding="async"`.
 - The hero poster is preloaded; the film uses `preload="auto"` and starts muted.
-- Save-Data and reduced-motion users get the still poster.
+- Save-Data and reduced-motion users get the still poster and no `<video>`; they still see the opening prelude and the photo backdrops.
+- Backdrops are decorative atmosphere; credits, sources and license checks are in `docs/image-assets.md` and `public/images/scenes/ASSET-CREDITS.md`.
 - The page works without JavaScript: `index.html` carries a `<noscript>` block with the name, intro, projects, research records and contact links.

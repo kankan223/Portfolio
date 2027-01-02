@@ -3,6 +3,7 @@ import { ArrowUpRight, X } from 'lucide-react';
 import { Cloud } from '../components/Clouds';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { cityHotspots } from '../data/portfolio';
 import { scrollToSelector } from '../lib/scroll';
 
@@ -15,6 +16,7 @@ export function CityScene() {
   return (
     <section id="city" className="scene city" data-scene="city" data-nav="about" aria-labelledby="city-title">
       <div className="city__sky" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/city.webp" className="city__photo" position="50% 48%" />
         <div className="city__sun" />
         <Cloud tone="warm" className="city-cloud city-cloud--a" />
         <Cloud tone="dusk" className="city-cloud city-cloud--b" puff />

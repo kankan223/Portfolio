@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CircuitBoard, Cpu, GitBranch, Rocket, Sparkles } from 'lucide-react';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { purvoLabs, workshopAreas } from '../data/portfolio';
 
 const areaIcons = {
@@ -21,6 +22,7 @@ export function LabScene() {
   return (
     <section id="lab" className="scene lab" data-scene="lab" data-nav="research" aria-labelledby="lab-title">
       <div className="lab__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/lab.webp" className="lab__photo" position="50% 52%" />
         <div className="lab__grid" />
         <div className="lab__glow lab__glow--a" />
         <div className="lab__glow lab__glow--b" />

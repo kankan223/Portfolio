@@ -3,6 +3,7 @@ import { AlertCircle, ArrowUpRight, CheckCircle2, Mail, Send } from 'lucide-reac
 import { Cloud } from '../components/Clouds';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { Comet } from '../components/SkyEvents';
 import { SocialIcon } from '../components/SocialIcon';
 import { profile, socialLinks } from '../data/portfolio';
@@ -105,6 +106,7 @@ export function ContactScene() {
   return (
     <section id="contact" className="scene contact" data-scene="contact" data-nav="contact" aria-labelledby="contact-title">
       <div className="contact__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/contact.webp" className="contact__photo" position="50% 44%" />
         <div className="contact__stars">
           <ParticleCanvas variant="stars" density={0.8} />
         </div>

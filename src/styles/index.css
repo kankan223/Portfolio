@@ -1,6 +1,8 @@
 @import './base.css';
 @import './chrome.css';
+@import './opening.css';
 @import './scenes-sky.css';
 @import './scenes-city.css';
 @import './scenes-cosmos.css';
+@import './scenes-photo.css';
 @import './responsive.css';

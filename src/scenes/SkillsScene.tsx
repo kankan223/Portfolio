@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
 import { Cloud } from '../components/Clouds';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { skillGroups } from '../data/portfolio';
 
 interface Bounds {
@@ -55,6 +56,7 @@ export function SkillsScene() {
   return (
     <section id="skills" className="scene skills" data-scene="skills" data-nav="skills" aria-labelledby="skills-title">
       <div className="skills__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/skills.webp" className="skills__photo" position="50% 34%" />
         <div className="skills__nebula skills__nebula--a" />
         <div className="skills__nebula skills__nebula--b" />
         <div className="skills__nebula skills__nebula--c" />

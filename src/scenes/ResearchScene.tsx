@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { researchRecords } from '../data/portfolio';
 
 const SENSOR_COUNT = 8;
@@ -24,6 +25,7 @@ export function ResearchScene() {
   return (
     <section id="research" className="scene research" data-scene="research" data-nav="research" aria-labelledby="research-title">
       <div className="research__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/research.webp" className="research__photo" position="50% 34%" />
         <div className="research__glow research__glow--a" />
         <div className="research__glow research__glow--b" />
         <div className="research__grid" />

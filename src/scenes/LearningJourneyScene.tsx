@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Pause, X } from 'lucide-react';
 import { Cloud } from '../components/Clouds';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { journeyStations, type JourneyStation } from '../data/portfolio';
 import { usePrefersReducedMotion } from '../hooks/useEnvironment';
 
@@ -156,6 +157,7 @@ export function LearningJourneyScene() {
       aria-labelledby="journey-title"
     >
       <div className="journey__sky" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/journey.webp" className="journey__photo" position="50% 48%" />
         <div className="journey__sun" />
         <Cloud tone="warm" className="journey-cloud journey-cloud--a" />
         <Cloud tone="dusk" className="journey-cloud journey-cloud--b" puff />

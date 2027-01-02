@@ -2,6 +2,7 @@ import { Cloud } from '../components/Clouds';
 import { ParticleCanvas } from '../components/ParticleCanvas';
 import { SceneLabel } from '../components/SceneLabel';
 import { Comet } from '../components/SkyEvents';
+import { ScenePhoto } from '../components/ScenePhoto';
 import { profile } from '../data/portfolio';
 
 const orbitNodes = [
@@ -17,6 +18,7 @@ export function CelestialScene() {
   return (
     <section id="about" className="scene celestial" data-scene="about" data-nav="about" aria-labelledby="celestial-title">
       <div className="celestial__bg" aria-hidden="true">
+        <ScenePhoto src="./images/scenes/celestial.webp" className="celestial__photo" position="50% 46%" />
         <div className="celestial__stars">
           <ParticleCanvas variant="stars" density={1.15} />
         </div>

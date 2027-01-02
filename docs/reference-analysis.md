@@ -51,8 +51,8 @@ The reel's own footage, artwork, audio and branding were not copied into this si
 
 The site keeps its own identity and content and uses the reel's design principles:
 
-- **A sky-first opening.** The hero is a real sunrise film above a sea of clouds. It replaces the drawn sun, clouds and ridge while it plays, and the drawn sky stays underneath as the fallback. This matches the reel's opening image of a luminous sky holding a simple name.
-- **A full-bleed chapter journey.** The existing ten-chapter arc already follows the same emotional order as the reel: opening sky, celestial sky, golden-hour city, learning railway, constellations, projects, research, and a quiet dark ending. The reel confirmed that this arc is the right structure, so it was kept.
+- **An anime-style prelude, then a real sky.** The page now opens on an original illustrated prelude: a girl seen from behind, tying a red ribbon beneath two comets over a lake valley and a small town at twilight. The image is new artwork made for this site with an image generator; it is not a frame or character from *Your Name*. The prelude shows the name, a short line and a progress meter, then fades into the hero sunrise film above a sea of clouds (the film the user asked to keep). The hero film still replaces the drawn sun, clouds and ridge while it plays, with the drawn sky underneath as fallback.
+- **A full-bleed chapter journey with cinematic backdrops.** The existing ten-chapter arc already follows the same emotional order as the reel: opening sky, celestial sky, golden-hour city, learning railway, constellations, projects, research, and a quiet dark ending. Each chapter now has a full-bleed, viewport-height backdrop pinned behind its content: eight licensed Pexels photographs and one original campus illustration. Chapter copy, cards, diagrams, links and disclaimers are unchanged.
 - **The reel's contrast of warm and cool light.** Navy and graphite surfaces, warm cream and rose light, and cyan highlights. These are the existing colour tokens in `src/styles/base.css`.
 - **Italic rose emphasis.** The hero line "Curiosity Builds. *Code Connects.* Innovation Begins." and the serif italic display face give the same white-plus-rose-italic rhythm as the reel's caption.
 - **One luminous end card.** The footer is now a focused sign-off: a glowing "KK" monogram, the full name, the real role, social handle pills, a bright cyan "Start a conversation" action, and "Back to the opening sky". It follows the structure of the reel's outro in the site's own navy and cyan palette, with no copied logo or wording.
@@ -61,8 +61,8 @@ The site keeps its own identity and content and uses the reel's design principle
 
 ### Visual details translated
 
-1. Full-bleed sky and landscape scenes as the stage for every chapter.
-2. A real, photographic sunrise film in the opening scene.
+1. A full-bleed photograph or generated illustration as the stage for every chapter, pinned to the viewport while the copy scrolls over it.
+2. An anime-style ribbon-and-comet prelude that fades into a real photographic sunrise film in the hero.
 3. White serif display type with rose italic emphasis.
 4. Large calm negative space around the headline, with a readable scrim over the film.
 5. Deep navy and graphite surfaces with warm gold and cool cyan highlights.
@@ -70,11 +70,12 @@ The site keeps its own identity and content and uses the reel's design principle
 7. Real project screenshots in dark glass cards, shown late in the journey.
 8. A dark, luminous monogram sign-off at the end.
 9. Smooth fades between scenes, with motion that stops for reduced-motion users.
+10. Per-scene gradient scrims over each backdrop so the existing text stays readable.
 
 ### Deliberately not copied
 
 - The creator name "Komal", the "Komal Creates" brand, the handle, the 3D "K" logo and the "Follow" copy.
-- The reel's anime artwork, cherry blossoms, ribbon or butterfly motifs, and any footage from the reel.
+- The reel's specific anime artwork, characters or footage. The red-ribbon prelude and the blossom campus scene are original illustrations generated for this site, not frames from the reel or depictions of an existing anime character.
 - The laptop-on-grass framing, red browser chrome, REC overlay, music and the exact captions "Nobody tells you a portfolio can make you cry" and "I built one from Your Name".
 - The reel's fast 1–2 s cut rhythm.
 
@@ -124,6 +125,13 @@ All content comes from `src/data/portfolio.ts` and matches the repository. No in
 - The footer changed from a compact row to a cinematic end card with a glowing KK monogram, role, social handle pills, a cyan contact action and a back-to-top action.
 - `docs/reference-analysis.md` now records the real reel observations instead of the earlier fallback note.
 
+**Added in the prelude and photo-backdrop pass (this pass)**
+
+- Opening: `src/components/LoadingExperience.tsx` is now a cinematic prelude with the original `opening-ribbon.webp` illustration, a progress meter, a skip button, a 2.6 s minimum (0.5 s reduced motion), a 0.9 s fade and a 6.2 s safety cap. The image is preloaded in `index.html`. Its layout lives in `src/styles/opening.css`.
+- Chapters: nine new backdrops under `public/images/scenes/` (`celestial`, `city`, `education`, `journey`, `skills`, `projects`, `research`, `lab`, `contact`) render through the new `src/components/ScenePhoto.tsx`. `src/styles/scenes-photo.css` makes them sticky, full-bleed and viewport-height, adds per-scene scrims, sets mobile focal points and hides the old drawn sky and cloud layers. Scene containers use `overflow: clip`.
+- Fix: `.journey__content` now has `position: relative`, so the Learning Journey heading and intro paint above the photo layer. Before this fix they were hidden behind it and only the instruction pill showed.
+- Credits: `docs/image-assets.md` and `public/images/scenes/ASSET-CREDITS.md` list every photo, creator, source URL and license check, and state that the opening and campus illustrations are generated and illustrative, not photographs of real places.
+
 **Kept from the hero-video pass**
 
 - Hero: real 1080p sunrise film with a seamless loop, a portrait crop for phones, a WebP poster, and still-poster fallbacks for reduced motion, Save-Data and load failure.
@@ -133,6 +141,8 @@ All content comes from `src/data/portfolio.ts` and matches the repository. No in
 ## 4. Limits of this pass
 
 - The Instagram page was not accessed directly; the reel was inspected from the video file supplied by the user.
+- The opening prelude is a still illustration with CSS fades, a progress meter and a skip button, not an animated film. It uses one landscape image (1600 x 900); phones show a centred crop of that same image. A separate portrait illustration was requested from the generator, but the service was busy, so none was made.
 - The hero film is licensed footage, not an AI-generated clip and not footage from the reel. See `docs/video-assets.md`.
-- The reduced-motion and Save-Data still-poster paths were checked in headless Chrome: both load `hero-poster.webp` and render no `<video>` element.
+- The eight photographic backdrops are licensed Pexels stock images. The opening and campus illustrations are AI-generated and illustrative. None of these images is a photograph of Kankan's campus, bench, observatory or work, and the campus illustration is not NIT Silchar. See `docs/image-assets.md`.
 - The reel's quick cut timing was not reproduced; the site follows the brief's calm motion direction instead.
+- Checked in headless Chrome on 2 January 2027 at 1440 x 900 and 390 x 844: the prelude image loaded and the prelude lifted, the hero film played, all nine chapter backdrops loaded and stayed sticky, no scene or footer had horizontal overflow, and the console had no errors. In reduced-motion and Save-Data runs the hero showed `hero-poster.webp` with no `<video>` element; the reduced-motion run still completed the prelude and showed the photo backdrops. Not checked on real phones, tablets, Safari or Firefox.
