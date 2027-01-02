@@ -26,6 +26,66 @@
   pointer-events: none;
 }
 
+/* Hero film: a real sunrise above a sea of clouds sits under the type.
+   The drawn sky stays underneath, so the still poster (reduced motion,
+   Save-Data) and a failed load keep the same composition. */
+.hero__video {
+  position: absolute;
+  inset: -2%;
+  z-index: 0;
+  width: 104%;
+  height: 104%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 42%;
+  opacity: 0;
+  filter: saturate(1.06) contrast(1.02);
+  translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -6px);
+  transition: opacity 1.6s var(--ease);
+}
+
+.hero__video.is-ready {
+  opacity: 1;
+}
+
+/* A soft cream pool behind the headline, with darker edges for the rail. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease);
+  background:
+    radial-gradient(ellipse 78% 62% at 50% 44%, rgba(255, 247, 229, 0.8) 0%, rgba(255, 244, 222, 0.52) 46%, rgba(255, 240, 214, 0.18) 74%, rgba(255, 236, 205, 0) 100%),
+    linear-gradient(180deg, rgba(9, 30, 68, 0.42) 0%, rgba(9, 30, 68, 0.06) 24%, rgba(255, 232, 200, 0.06) 58%, rgba(6, 14, 34, 0.46) 100%);
+}
+
+.hero__scrim.is-on {
+  opacity: 1;
+}
+
+/* The film replaces the drawn sun, clouds and ridge. Motes, birds,
+   the comet and the comet hint stay as quiet foreground layers. */
+.hero.has-video .hero__sun {
+  animation: none;
+  opacity: 0;
+}
+
+.hero.has-video .hero__rays,
+.hero.has-video .hero__layer,
+.hero.has-video .hero__horizon,
+.hero.has-video .hero__veil {
+  opacity: 0;
+}
+
+.hero__sun,
+.hero__rays,
+.hero__layer,
+.hero__horizon,
+.hero__veil {
+  transition: opacity 1.2s var(--ease);
+}
+
 .hero__sun {
   position: absolute;
   top: 11%;

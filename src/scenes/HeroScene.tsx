@@ -18,6 +18,20 @@ export function HeroScene({ ready, reducedMotion }: HeroSceneProps) {
   const rootRef = useRef<HTMLElement>(null);
   const [burst, setBurst] = useState(0);
   const [caught, setCaught] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  // Phones get a real portrait crop instead of a squeezed landscape film.
+  const [mobileFilm] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches,
+  );
+  // Data-saving visitors get the still poster instead of the autoplaying film.
+  const [saveData] = useState(() => {
+    if (typeof navigator === 'undefined') return false;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    return Boolean(connection?.saveData);
+  });
+  const stillOnly = reducedMotion || saveData;
+  const showVideo = !videoFailed && (stillOnly || videoReady);
 
   useLayoutEffect(() => {
     if (!ready || reducedMotion) return;
@@ -69,13 +83,45 @@ export function HeroScene({ ready, reducedMotion }: HeroSceneProps) {
     <section
       id="home"
       ref={rootRef}
-      className={`scene hero ${ready ? 'is-ready' : ''}`}
+      className={`scene hero ${ready ? 'is-ready' : ''} ${showVideo ? 'has-video' : ''}`}
       data-scene="home"
       data-nav="home"
       onPointerMove={handlePointer}
       aria-labelledby="hero-title"
     >
       <div className="hero__sky" aria-hidden="true">
+        {stillOnly ? (
+          !videoFailed && (
+            <img
+              className={`hero__video hero__video--still${videoReady ? ' is-ready' : ''}`}
+              src="./images/hero-poster.webp"
+              alt=""
+              decoding="async"
+              onLoad={() => setVideoReady(true)}
+              onError={() => setVideoFailed(true)}
+            />
+          )
+        ) : (
+          !videoFailed && (
+            <video
+              className={`hero__video${videoReady ? ' is-ready' : ''}`}
+              src={mobileFilm ? './videos/hero-mobile.mp4' : './videos/hero-desktop.mp4'}
+              poster="./images/hero-poster.webp"
+              muted
+              playsInline
+              loop
+              autoPlay
+              preload="auto"
+              tabIndex={-1}
+              onCanPlay={(event) => {
+                setVideoReady(true);
+                void event.currentTarget.play().catch(() => undefined);
+              }}
+              onError={() => setVideoFailed(true)}
+            />
+          )
+        )}
+        <div className={`hero__scrim${showVideo ? ' is-on' : ''}`} />
         <div className="hero__sun" />
         <div className="hero__rays" />
         <div className="hero__veil" />
