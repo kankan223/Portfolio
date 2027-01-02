@@ -6,6 +6,8 @@ Route B from the brief: licensed footage downloaded from Pexels.
 
 Route A (AI video generation) was not used. No Kling, Runway or other video-generation account, API key or connected creative app was available in this environment, and no credits were purchased.
 
+The reference reel supplied by the user was used as visual direction only. No frame or audio from the reel is in these files.
+
 ## Source clip
 
 | Field | Value |
@@ -42,7 +44,7 @@ Done with ffmpeg 6.1.1 on 2 January 2027.
 
 ## How the site uses the film
 
-- A real `<video>` element in `src/scenes/HeroScene.tsx` with `muted`, `playsInline`, `loop`, `autoPlay`, `preload="auto"`, a `poster`, and two `<source>` entries selected by viewport width.
+- A real `<video>` element in `src/scenes/HeroScene.tsx` with `muted`, `playsInline`, `loop`, `autoPlay`, `preload="auto"`, a `poster`, and a `src` chosen at mount: the portrait file when `matchMedia('(max-width: 760px)')` matches, the landscape file otherwise.
 - The film sits under the hero type. A CSS scrim (`.hero__scrim`) gives the dark headline a light, readable background, and the bottom rail keeps its dark gradient.
 - The drawn sky (gradient, sun, clouds, hills) remains underneath. It is shown when the film is not used.
 - **Fallbacks:**

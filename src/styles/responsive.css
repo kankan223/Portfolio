@@ -112,16 +112,6 @@
   .contact__details {
     max-width: 620px;
   }
-
-  .site-footer__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .site-footer__nav {
-    grid-column: 1 / -1;
-    order: 3;
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 900px) {
@@ -530,21 +520,23 @@
   }
 
   /* footer */
-  .site-footer__inner {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
+  .site-footer {
+    padding-top: 3.4rem;
   }
 
-  .site-footer__socials {
-    justify-content: flex-start;
-  }
-
-  .site-footer__nav {
-    justify-content: flex-start;
+  .site-footer__socials a {
+    padding: 0.5rem 0.75rem;
   }
 
   .site-footer__base {
-    justify-content: flex-start;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .site-footer__nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
   }
 }
 

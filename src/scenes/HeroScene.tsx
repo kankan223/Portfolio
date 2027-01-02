@@ -222,12 +222,12 @@ export function HeroScene({ ready, reducedMotion }: HeroSceneProps) {
         <p className="hero__description">{`${'Computer Science Student · Developer · Cybersecurity Enthusiast'}`}</p>
 
         <div className="hero__actions">
-          <button type="button" className="button button--primary hero__cta" onClick={() => scrollToSelector('#about')}>
-            <span>Begin the Journey</span>
+          <button type="button" className="button button--primary hero__cta" onClick={() => scrollToSelector('#projects')}>
+            <span>View Projects</span>
             <ArrowDown size={18} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <button type="button" className="button button--ghost-dark" onClick={() => scrollToSelector('#projects')}>
-            <span>Explore My Work</span>
+          <button type="button" className="button button--ghost-dark" onClick={() => scrollToSelector('#contact')}>
+            <span>Contact Me</span>
             <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>

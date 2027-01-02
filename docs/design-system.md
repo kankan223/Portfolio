@@ -46,6 +46,7 @@ Scene mood shifts along the journey: dawn sky (blue → cream → orange), dusk 
 
 - Glass pills: `rgba(244, 248, 255, 0.42–0.46)` with `backdrop-filter: blur(8–10px)` on light scenes, `rgba(244, 247, 252, 0.06–0.08)` on dark scenes.
 - Cards: dark glass panels with 1 px light borders, 16–24 px radius, deep drop shadows.
+- Footer end card: deep navy with a soft teal-cyan aura, a centred circular `KK` monogram with a cyan rim and glow, serif name, mono role line, glass handle pills, one luminous cyan contact pill (`#9beeff → #64dfff`, dark ink text), and a ghost back-to-top pill.
 - Header: transparent at the top, then `rgba(8, 13, 27, 0.74)` with blur after scroll.
 - Focus: 2 px `--cyan` outline, 3 px offset, 6 px radius.
 - Selection: rose at 45% opacity with warm selection text.
@@ -63,6 +64,7 @@ Scene mood shifts along the journey: dawn sky (blue → cream → orange), dusk 
 | Hero film | 1.6 s opacity fade-in; poster fallback; seamless 8.8 s loop |
 | Scene dissolve | blur band with masked edges; 1.2 s opacity fade on drawn layers when the film takes over |
 | Chapter transitions | active nav pill via gold → rose gradient, scroll progress bar |
+| Footer end card | static luminous monogram; handle and action pills lift 2 px on hover; no looping motion |
 
 Reduced motion: `prefers-reduced-motion: reduce` removes Lenis and all GSAP reveals/parallax, shortens CSS transitions to 0.01 ms, and the hero shows the still poster instead of the film.
 
